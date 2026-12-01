@@ -59,6 +59,7 @@ ddev describe
 ddev craft install/check
 ddev composer phpstan
 ddev composer ecs-check
+ddev codecept run
 curl -I https://viget-craft-starter.ddev.site   # your project's name from .ddev/config.yaml
 shot-scraper https://viget-craft-starter.ddev.site -o home.png
 ```
