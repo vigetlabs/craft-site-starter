@@ -12,7 +12,7 @@ If you're a designer or developer at Viget working on a new project, view our [B
 - [Claude Code cloud sessions](docs/claude-cloud.md) run the project in DDEV too, with Craft installed
 - [Vite](https://vitejs.dev/) based front-end build tooling.
 - Automatic linting, formatting and typechecking
-  - Runs on git pre-commit hook with [Husky](https://typicode.github.io/husky/)
+  - Runs on git pre-commit hook with [Husky](https://typicode.github.io/husky/), and in CI on every pull request
   - Only processes staged files using [lint-staged](https://github.com/lint-staged/lint-staged)
   - [Prettier](https://prettier.io/), [eslint](https://eslint.org/), [PHPStan](https://github.com/craftcms/phpstan), [PHP
     Easy Coding Standard](https://github.com/craftcms/ecs)

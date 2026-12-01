@@ -7,3 +7,9 @@ config/project
 storage
 web
 package-lock.json
+tests/_output
+tests/_craft/storage
+tests/_craft/config/project
+# DDEV generates most of .ddev/
+.ddev/*
+!.ddev/config.yaml
