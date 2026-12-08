@@ -5,7 +5,7 @@ The project has two kinds of tests:
 - **PHP and Twig**: [Codeception](https://codeception.com/docs/Introduction) with Craft's own test module, `craft\test\Craft`. Its tests are in `tests/`.
 - **JavaScript**: [Vitest](https://vitest.dev) in [jsdom](https://github.com/jsdom/jsdom). Its tests sit next to the code they test, as `src/**/*.test.js`.
 
-[CI](../.github/workflows/ci.yml) runs both on every pull request.
+[CI](../.github/workflows/ci.yml) runs both on every pull request, along with PHPStan, ECS, ESLint and Prettier.
 
 ## Running the tests
 

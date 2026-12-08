@@ -15,7 +15,7 @@ Run PHP, Composer, Craft and npm through DDEV, not on the host:
 
 `ddev start` also starts the Vite dev server, as a DDEV daemon that runs `npm install`, `npm run build` and `npm run dev`. Don't start another one.
 
-The husky pre-commit hook runs lint-staged in DDEV, so DDEV has to be running to commit. On staged files, it runs ECS (with fixes) and PHPStan on PHP, ESLint and Prettier on JS, and Prettier on everything else.
+The husky pre-commit hook runs lint-staged in DDEV, so DDEV has to be running to commit. On staged files, it runs ECS (with fixes) and PHPStan on PHP, ESLint and Prettier on JS, and Prettier on everything else. CI (`.github/workflows/ci.yml`) runs the same checks on the whole project, without fixes, on every pull request.
 
 ## Content model
 

@@ -1,5 +1,6 @@
-# Runs the PHP and JS test suites on every pull request, and on pushes to the
-# main branch. docs/automated-testing.md covers the suites.
+# Runs the test suites, static analysis and code style checks on every pull
+# request, and on pushes to the main branch. docs/automated-testing.md covers
+# the test suites. The pre-commit hook runs the same checks on staged files.
 
 name: CI
 
@@ -69,6 +70,7 @@ jobs:
           restore-keys: ${{ runner.os }}-php-8.4-vendor-
 
       - name: Install Composer dependencies
+        id: composer
         run: composer install --no-interaction --no-progress
 
       # DDEV's MySQL has them already. Craft's own CI loads them too.
@@ -78,6 +80,61 @@ jobs:
       # Each suite installs Craft into the test database from config/project
       - name: Run the unit and functional suites
         run: vendor/bin/codecept run
+
+      # PHPStan reads the classes Craft generates, such as the custom field
+      # behavior, from storage/runtime/compiled_classes. A fresh checkout has
+      # none, so it uses the ones the test suites just generated. It runs even
+      # when a test fails.
+      - name: PHPStan
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' }}
+        run: |
+          mkdir -p storage/runtime/compiled_classes
+          cp tests/_craft/storage/runtime/compiled_classes/*.php storage/runtime/compiled_classes/ || true
+          vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  code-style:
+    name: Code style
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-8.4-vendor-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-php-8.4-vendor-
+
+      - name: Install Composer dependencies
+        id: composer
+        run: composer install --no-interaction --no-progress
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install npm dependencies
+        id: npm
+        run: npm ci
+
+      # Each check runs even when one before it fails, so one run reports them all
+      - name: ECS
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' }}
+        run: vendor/bin/ecs check --no-progress-bar
+
+      - name: ESLint
+        if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
+        run: npx eslint .
+
+      - name: Prettier
+        if: ${{ !cancelled() && steps.npm.outcome == 'success' }}
+        run: npx prettier --check .
 
   js-tests:
     name: JS tests
