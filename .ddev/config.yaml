@@ -26,6 +26,8 @@ hooks:
     - composer: install
     # Ensures that lint-staged runs properly in ddev container
     - exec: git config --global --add safe.directory /var/www/html
+    # The test database. The tests drop and reinstall it, so they never touch the site's
+    - exec: mysql -uroot -proot -hdb -e "CREATE DATABASE IF NOT EXISTS test; GRANT ALL ON test.* TO 'db'@'%';"
   post-import-db:
     - exec: './craft clear-caches/all'
 web_extra_exposed_ports:

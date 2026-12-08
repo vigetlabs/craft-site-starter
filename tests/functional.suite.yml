@@ -1,0 +1,9 @@
+# Functional tests: requests to pages and controller actions, handled by Craft in the test process
+# (no web server), rendering the site's own templates and routes.
+actor: FunctionalTester
+modules:
+  enabled:
+    - Asserts
+    - \Helper\CraftWithFixtureReuse
+    - \Helper\Functional
+  step_decorators: ~

@@ -1,0 +1,39 @@
+actor: Tester
+paths:
+  tests: tests
+  output: tests/_output
+  data: tests/_data
+  support: tests/_support
+  envs: tests/_envs
+bootstrap: _bootstrap.php
+settings:
+  colors: true
+  memory_limit: 1G
+params:
+  - env
+modules:
+  config:
+    # \craft\test\Craft, Craft's Codeception module, plus fixture reuse (see the class)
+    \Helper\CraftWithFixtureReuse:
+      configFile: 'tests/_craft/config/test.php'
+      # Matches PRIMARY_SITE_URL in tests/_bootstrap.php
+      entryUrl: 'https://site.test/index.php'
+      # Installs the site's own project config. `reset: false` skips re-applying it before every
+      # test: the per-test transaction already undoes a test's changes.
+      projectConfig: { folder: 'config/project', reset: false }
+      migrations: []
+      plugins: []
+      cleanup: true
+      transaction: true
+      # Drops every table in the test database, installs Craft and runs content migrations
+      dbSetup: { clean: true, setupCraft: true, applyMigrations: true }
+      # Keeps identical _fixtures() sets loaded between tests. Set it to false to reload them
+      # for every test.
+      reuseFixtures: true
+env:
+  # `codecept run <suite> --env fast` uses the test database as the last full run left it
+  fast:
+    modules:
+      config:
+        \Helper\CraftWithFixtureReuse:
+          dbSetup: { clean: false, setupCraft: false, applyMigrations: false }

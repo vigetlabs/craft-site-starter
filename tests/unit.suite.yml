@@ -1,0 +1,9 @@
+# Unit and integration tests: services, helpers, behaviors and Twig, without HTTP requests.
+# Each test boots Craft against the test database, inside a transaction that's rolled back after it.
+actor: UnitTester
+modules:
+  enabled:
+    - Asserts
+    - \Helper\Unit
+    - \Helper\CraftWithFixtureReuse
+  step_decorators: ~

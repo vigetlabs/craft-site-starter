@@ -1,0 +1,7 @@
+#!/bin/bash
+
+## Description: Run Codeception, e.g. `ddev codecept run unit --env fast`
+## Usage: codecept [args]
+## Example: "ddev codecept run" or "ddev codecept run functional PagesCest --env fast"
+
+vendor/bin/codecept "$@"

@@ -16,6 +16,10 @@ If you're a designer or developer at Viget working on a new project, view our [B
   - Only processes staged files using [lint-staged](https://github.com/lint-staged/lint-staged)
   - [Prettier](https://prettier.io/), [eslint](https://eslint.org/), [PHPStan](https://github.com/craftcms/phpstan), [PHP
     Easy Coding Standard](https://github.com/craftcms/ecs)
+- [Automated tests](docs/automated-testing.md), run in CI on every pull request
+  - PHP and Twig: [Codeception](https://codeception.com/) with Craft's test module, against a separate test database. `ddev codecept run`
+  - JavaScript: [Vitest](https://vitest.dev/). `ddev npm test`
+  - Example tests for pages, components and every Parts Kit example
 - Common plugins come pre-installed
 - Local email is routed
   through [Mailpit](https://ddev.readthedocs.io/en/stable/users/usage/developer-tools/#email-capture-and-review-mailpit) (
@@ -173,6 +177,15 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for details on technical goals & decision
 
 Before releasing, run the following tests.
 
+### Run the test suites
+
+CI runs them on every pull request. To run them locally:
+
+```shell
+ddev codecept run
+ddev npm test
+```
+
 ### Verify project renaming scripts work
 
 - From within the Craft Site Starter repo, run `ddev composer run-script post-create-project-cmd` and follow the prompts.
@@ -195,6 +208,7 @@ docker run --rm -it -v "$PWD":/app -v ${COMPOSER_HOME:-$HOME/.composer}:/tmp com
 
 - Follow the prompts to create a new local site.
 - Install Craft and ensure home page and Craft admin load.
+- Run `ddev codecept run` and `ddev npm test` in the new project, and check both pass.
 
 ## Releasing
 
