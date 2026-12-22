@@ -32,8 +32,8 @@ handle: aiSettings
 hasTitleField: false
 icon: null
 name: 'AI Settings'
-showSlugField: true
-showStatusField: true
+showSlugField: false
+showStatusField: false
 slugTranslationKeyFormat: null
 slugTranslationMethod: site
 titleFormat: null
