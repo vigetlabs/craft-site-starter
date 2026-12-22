@@ -41,17 +41,17 @@
         $refs.dialogRef.showModal()
       },
 
-      // Delay close to allow for animation
-      handleDialogClose() {
+      // Close once the dialog's own animation ends, which is at once under reduced motion
+      async handleDialogClose() {
         if (!this.open) return
 
+        const dialog = $refs.dialogRef
         this.open = false
-        $refs.dialogRef.dataset.dialogStatus = 'closing'
+        dialog.dataset.dialogStatus = 'closing'
 
-        setTimeout(() => {
-          delete $refs.dialogRef.dataset.dialogStatus
-          $refs.dialogRef.close()
-        }, 300);
+        await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished))
+        delete dialog.dataset.dialogStatus
+        dialog.close()
       }
     }"
   >
