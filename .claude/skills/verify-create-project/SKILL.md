@@ -119,10 +119,10 @@ The string `Viget Craft Starter` should have been replaced with `Test Project` i
 
 - `phpstan.neon` should **not** contain a `scanFiles` section or any reference to `composer-scripts/ScriptHelpers.php`
 
-#### 3k. Release workflow removed
+#### 3k. Release workflow removed, CI workflow kept
 
 - `.github/workflows/release.yml` should **not exist**
-- If the release workflow was the only file in `.github/`, the `.github/` directory should **not exist** either
+- `.github/workflows/ci.yml` should **exist**, so `.github/` stays
 
 #### 3l. CLAUDE.md — replaced by CLAUDE.project.md
 
@@ -157,7 +157,16 @@ Use the browser tools to verify the installation. **If any check fails, stop and
 3. Verify the Craft admin dashboard loads successfully
 4. Check that the site name shows "Test Project" (not "Viget Craft Starter")
 
-### 7. Report results
+### 7. Run the test suites
+
+```bash
+ddev codecept run
+ddev npm test
+```
+
+**Verify both commands exit with code 0.** If either fails, **stop and report the full output.**
+
+### 8. Report results
 
 Summarize the verification results:
 
@@ -168,6 +177,7 @@ Summarize the verification results:
 - Whether Craft installed successfully
 - Whether the frontend loaded
 - Whether the admin panel was accessible
+- Whether the PHP and JS test suites passed
 - Any warnings or issues encountered
 
 **Do NOT clean up the test directory** — leave it for manual inspection.

@@ -1,0 +1,98 @@
+# Runs the PHP and JS test suites on every pull request, and on pushes to the
+# main branch. docs/automated-testing.md covers the suites.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    # The branches that pull requests merge into. 5.x is the starter's own;
+    # change these to the project's.
+    branches:
+      - 5.x
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a branch cancels its run that's still going
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-tests:
+    name: PHP tests
+    runs-on: ubuntu-latest
+    env:
+      # tests/_bootstrap.php points CRAFT_DB_DATABASE at the `test` database
+      CRAFT_DB_DRIVER: mysql
+      CRAFT_DB_SERVER: 127.0.0.1
+      CRAFT_DB_PORT: 3306
+      CRAFT_DB_USER: root
+      CRAFT_DB_PASSWORD: root
+    services:
+      mysql:
+        # Matches database.version in .ddev/config.yaml
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: test
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+        ports:
+          - 3306:3306
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          # Matches php_version in .ddev/config.yaml
+          php-version: '8.4'
+          extensions: bcmath, curl, dom, gd, intl, mbstring, pdo_mysql, zip
+          tools: composer:v2
+          # GitHub's runner image loads Xdebug in coverage mode, and setup-php
+          # leaves it on unless told otherwise. It makes the PHP tests about 1.5
+          # times slower, and nothing here collects coverage.
+          coverage: none
+
+      # Caching vendor/ lets `composer install` do nothing when composer.lock
+      # hasn't changed
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-8.4-vendor-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-php-8.4-vendor-
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress
+
+      # DDEV's MySQL has them already. Craft's own CI loads them too.
+      - name: Load MySQL's time zone tables
+        run: mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql --host=127.0.0.1 --user=root --password=root mysql
+
+      # Each suite installs Craft into the test database from config/project
+      - name: Run the unit and functional suites
+        run: vendor/bin/codecept run
+
+  js-tests:
+    name: JS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Matches nodejs_version in .ddev/config.yaml
+          node-version: '24'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run Vitest
+        run: npm test

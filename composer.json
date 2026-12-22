@@ -22,6 +22,9 @@
     "vlucas/phpdotenv": "^5.4.0"
   },
   "require-dev": {
+    "codeception/codeception": "^5.3",
+    "codeception/module-asserts": "^3.3",
+    "codeception/module-yii2": "^1.1",
     "craftcms/ecs": "dev-main",
     "craftcms/generator": "^2.0.0",
     "craftcms/phpstan": "dev-main",
@@ -32,6 +35,11 @@
   "autoload": {
     "psr-4": {
       "modules\\": "modules/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "tests\\": "tests/"
     }
   },
   "config": {
