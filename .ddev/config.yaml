@@ -17,6 +17,8 @@ web_environment:
   - SYSTEM_EMAIL_PORT=1025
   - SYSTEM_EMAIL_USERNAME=abc
   - SYSTEM_EMAIL_PASSWORD=123
+  # Without S3 keys, the AWS SDK looks for an AWS server's credentials, which adds about 13 seconds per image
+  - AWS_EC2_METADATA_DISABLED=true
 webimage_extra_packages:
   # Process viewer for debugging CPU and memory use: `ddev exec htop`
   - htop
