@@ -111,7 +111,8 @@
 
   {#
     @var int|null transformMaxWidth
-    The largest transform to use when using fillTransforms: auto
+    The largest transform to use when using fillTransforms: auto.
+    Smaller images stop at their own size.
   #}
   {% set transformMaxWidth = props.transformMaxWidth ?? 2480 %}
 
@@ -144,6 +145,16 @@
 
   {# This flag disables the imagerOverrides that set fillTransform: 'auto  #}
   {% set useDefaultTransform = transform is null %}
+
+  {#
+    Cap the auto-filled widths at the largest crop the image can fill. The AWS serverless
+    transformer ignores Imager X's allowUpscale setting.
+  #}
+  {% if image and image.width and image.height %}
+    {% set maxCropWidth = ratio ? min(image.width, (image.height * ratio) // 1) : image.width %}
+    {% set transformMinWidth = min(transformMinWidth, maxCropWidth) %}
+    {% set transformMaxWidth = min(transformMaxWidth, maxCropWidth) %}
+  {% endif %}
 
   {# Use either our default transform, or the overridden version from our props #}
   {% set transform = useDefaultTransform ? [
