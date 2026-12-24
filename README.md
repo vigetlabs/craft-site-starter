@@ -33,6 +33,10 @@ Icons are bundled into a single SVG spritemap at build time by [@spiriit/vite-pl
 
 To add an icon, drop an SVG into `src/icons/` and run `npm run build`
 
+## Favicons
+
+The favicons in `web/` are blank white placeholders. To replace them, generate a set at [favicon.io](https://favicon.io/) and copy its files over the ones in `web/`. The file names match, so the tags in `templates/_partials/head.twig` don't need to change. Then set `name` and `short_name` in `web/site.webmanifest`.
+
 # Getting Started
 
 ## Create Project
