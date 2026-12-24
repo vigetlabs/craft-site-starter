@@ -27,6 +27,10 @@ If you're a designer or developer at Viget working on a new project, view our [B
 - [Static message translations](https://craftcms.com/docs/5.x/system/sites.html#static-message-translations) have been pre-filled for common elements.
 - Error templates: a `_404.twig` page using the site layout, plus `_error.twig` and `_offline.twig` (503/maintenance) pages on a self-contained layout that needs no database or built assets.
 
+## Images
+
+The starter is set up to store uploads on Amazon S3 and have AWS resize them. Craft resizes them until `IMAGERX_SERVERLESS_DISTRIBUTION_URL` is set. See [Image Storage and Transforms](docs/images.md) for other setups, such as Servd or a site without AWS.
+
 ## Icons
 
 Icons are bundled into a single SVG spritemap at build time by [@spiriit/vite-plugin-svg-spritemap](https://github.com/SpiriitLabs/vite-plugin-svg-spritemap) and referenced via `<use href>` from the `Icon` macro in `templates/_components/icon.twig`.

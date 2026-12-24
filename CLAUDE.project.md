@@ -29,7 +29,7 @@ Sections, entry types, fields and plugin settings are stored in project config, 
 - `_partials/` holds the `<head>`, header, navigation and footer.
 - `parts-kit/<component>/<example>.twig` are the examples in the [Parts Kit](https://github.com/vigetlabs/craft-parts-kit), at `/parts-kit` for logged-in users. Add or update one along with a component.
 
-Render images with the `Image` component, which builds responsive transforms with Imager X. Pass `sizes` and, for a fixed shape, `ratio`.
+Render images with the `Image` component, which builds responsive transforms with Imager X. Pass `sizes` and, for a fixed shape, `ratio`. `docs/images.md` covers where images are stored and what resizes them.
 
 Wrap static UI text in the `|t` filter, and add its translation to each `translations/<language>/site.php`.
 
